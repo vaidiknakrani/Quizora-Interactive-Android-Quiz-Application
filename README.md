@@ -8,22 +8,24 @@ Quizora is a native Android app built with **Java and XML**. It combines quiz cr
 
 ## 📌 Table of Contents
 
-- [Overview](#-overview)
-- [Problem Statement](#-problem-statement)
-- [Key Features](#-key-features)
-- [System Architecture](#-system-architecture)
-- [End-to-End Workflow](#-end-to-end-workflow)
-- [How Scoring, Rankings, and Streaks Work](#-how-scoring-rankings-and-streaks-work)
-- [Technology Stack](#-technology-stack)
-- [Database Design](#-database-design)
-- [Project Structure](#-project-structure)
-- [Installation and Setup](#-installation-and-setup)
-- [Testing](#-testing)
-- [Download and Try the App](#-download-and-try-the-app)
-- [Responsible Use](#-responsible-use)
-- [Future Enhancements](#-future-enhancements)
-- [Resume-Ready Project Summary](#-resume-ready-project-summary)
-- [Author](#-author)
+- [Overview](#overview)
+- [Problem Statement](#problem-statement)
+- [Key Features](#key-features)
+- [System Architecture](#system-architecture)
+- [End-to-End Workflow](#end-to-end-workflow)
+- [How Scoring, Rankings, and Streaks Work](#scoring-rankings-streaks)
+- [Technology Stack](#technology-stack)
+- [Database Design](#database-design)
+- [Project Structure](#project-structure)
+- [Installation and Setup](#installation-and-setup)
+- [Testing](#testing)
+- [Download and Try the App](#download-and-try-the-app)
+- [Responsible Use](#responsible-use)
+- [Future Enhancements](#future-enhancements)
+- [Resume-Ready Project Summary](#resume-ready-project-summary)
+- [Author](#author)
+
+<a id="overview"></a>
 
 ## 🎯 Overview
 
@@ -41,6 +43,8 @@ Instead of treating a quiz as a one-time activity, Quizora records attempts and 
 - **Local persistence:** Data is stored on the device using Room.
 - **Built with Java and XML:** Native Android development using the standard Android toolchain.
 
+<a id="problem-statement"></a>
+
 ## 🚨 Problem Statement
 
 Self-study quizzes are often disconnected from any record of progress. Learners may complete a quiz without being able to review mistakes, see improvement over time, or compare their results with peers in a fair way.
@@ -56,6 +60,8 @@ Common challenges include:
 ### Our Solution
 
 Quizora brings quiz creation, review, analytics, streaks, leaderboards, and offline friend challenges into a single Android app. Results are stored locally, so core features work without a backend server.
+
+<a id="key-features"></a>
 
 ## ✨ Key Features
 
@@ -101,6 +107,8 @@ Quizora brings quiz creation, review, analytics, streaks, leaderboards, and offl
 
 * * *
 
+<a id="system-architecture"></a>
+
 ## 🏗️ System Architecture
 
 Quizora separates the user interface, view models, repositories, and local database so each part has a clear responsibility.
@@ -133,6 +141,8 @@ flowchart TD
 **Design principle:** Leaderboards, streaks, and analytics are computed from existing stored attempts rather than duplicated in extra tables, which keeps the stored data simple and consistent.
 
 * * *
+
+<a id="end-to-end-workflow"></a>
 
 ## 🔄 End-to-End Workflow
 
@@ -168,6 +178,8 @@ Students can take on friends through offline Ghost Match challenges.
 
 * * *
 
+<a id="scoring-rankings-streaks"></a>
+
 ## 🧠 How Scoring, Rankings, and Streaks Work
 
 ### Valid Attempts
@@ -196,6 +208,8 @@ A "class" is a class code stored per student (`users.classCode`, default `GENERA
 
 * * *
 
+<a id="technology-stack"></a>
+
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
@@ -208,6 +222,8 @@ A "class" is a class code stored per student (`users.classCode`, default `GENERA
 | Gradle (Kotlin DSL) | Build system and dependency management |
 | JUnit | Unit testing |
 | Android Studio (JDK 17) | Recommended development environment |
+
+<a id="database-design"></a>
 
 ## 🗄️ Database Design
 
@@ -223,6 +239,8 @@ Quizora uses **Room** for local persistence.
 - Integrates cleanly with Android architecture components.
 - Supports versioned migrations so existing user data is preserved.
 - No external database server is required.
+
+<a id="project-structure"></a>
 
 ## 📁 Project Structure
 
@@ -248,6 +266,8 @@ Within the application sources, code is organized into packages for analytics, r
 **Naming note:** Some Activity classes use a trailing `2` in their names; keep this convention when adding new screens.
 
 For details on class codes, leaderboards, streaks, and analytics rules, see [CLASS_FEATURES.md](CLASS_FEATURES.md).
+
+<a id="installation-and-setup"></a>
 
 ## ⚙️ Installation and Setup
 
@@ -296,6 +316,8 @@ gradlew.bat assembleDebug
 
 Quizora supports an optional Google Gemini API key. The core quiz features do not depend on it.
 
+<a id="testing"></a>
+
 ## 🧪 Testing
 
 Run the unit tests with:
@@ -310,11 +332,15 @@ To run the tests and build a debug APK together:
 ./gradlew testDebugUnitTest assembleDebug
 ```
 
+<a id="download-and-try-the-app"></a>
+
 ## 📲 Download and Try the App
 
 You can download and try Quizora on itch.io:
 
 **👉 [vaidiknakrani.itch.io/quizora](https://vaidiknakrani.itch.io/quizora)**
+
+<a id="responsible-use"></a>
 
 ## 🛡️ Responsible Use
 
@@ -324,6 +350,8 @@ You can download and try Quizora on itch.io:
 - **Data protection:** Queries read only the signed-in student's class, and the only write is changing one's own class code. No UI or API edits scores or attempts.
 - **Privacy:** Student data is stored locally on the device.
 
+<a id="future-enhancements"></a>
+
 ## 🚀 Future Enhancements
 
 - A backend with authenticated accounts for true multi-device classes.
@@ -331,11 +359,15 @@ You can download and try Quizora on itch.io:
 - A Room outbox for syncing local attempts to a server.
 - Server-provided time for tamper-proof streak and leaderboard history.
 
+<a id="resume-ready-project-summary"></a>
+
 ## 💼 Resume-Ready Project Summary
 
 **Quizora – Interactive Android Quiz Application**
 
 Developed a native Android quiz application in Java and XML featuring quiz creation, answer review, performance analytics, streak badges, class leaderboards, and an offline Ghost Match challenge mode. Implemented local persistence with Room, including schema migration, and added unit tests for the scoring and analytics logic.
+
+<a id="author"></a>
 
 ## 👨‍💻 Author
 
